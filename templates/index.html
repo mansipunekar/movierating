@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Rating Predictor</title>
+    <style>
+        body { font-family: Arial; background-color: #f4f4f4; padding: 30px; }
+        form { background: white; padding: 25px; border-radius: 10px; width: 400px; margin: auto; }
+        input, select { width: 100%; padding: 10px; margin: 10px 0; }
+        button { background-color: #007BFF; color: white; padding: 10px; border: none; cursor: pointer; }
+        h3 { text-align: center; }
+    </style>
+</head>
+<body>
+    <form method="POST" action="/predict">
+        <h2 style="text-align:center;">Movie Rating Predictor</h2>
+        <label>Budget:</label>
+        <input type="number" name="budget" required>
+        <label>Popularity:</label>
+        <input type="number" name="popularity" required>
+        <label>Runtime (minutes):</label>
+        <input type="number" name="runtime" required>
+        <label>Release Year:</label>
+        <input type="number" name="release_year" required>
+        <label>Genre:</label>
+        <select name="genre" required>
+            <option>Action</option><option>Comedy</option><option>Drama</option>
+            <option>Romance</option><option>Horror</option><option>Science Fiction</option>
+            <option>Thriller</option><option>Crime</option><option>Fantasy</option>
+        </select>
+        <button type="submit">Predict</button>
+    </form>
+    {% if prediction %}
+    <h3>{{ prediction }}</h3>
+    {% endif %}
+</body>
+</html>
